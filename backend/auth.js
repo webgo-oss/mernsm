@@ -143,9 +143,9 @@ router.post('/login', async (req, res) => {
     if (!passwordMatch) return res.status(401).json({ message: 'Invalid email or password' });
     if (user.isBanned) return res.status(403).json(bannedPayload(user));
     const geo = checkLocation(role, req.body);
-    if (!geo.ok) {
+    /*if (!geo.ok) {
       return res.status(geo.status).json({ message: geo.message, code: geo.code });
-    }
+    }*/
     const sessionId = crypto.randomUUID();
     await Attendance.create({
       userId: user._id,
